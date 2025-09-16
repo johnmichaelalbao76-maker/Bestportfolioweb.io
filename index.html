@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Futuristic Portfolio — Programmer & Analyst</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=IBM+Plex+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'ui-sans-serif', 'system-ui'],
+            mono: ['IBM Plex Mono', 'ui-monospace', 'SFMono-Regular']
+          },
+          colors: {
+            base: {
+              900: '#0b1020',
+              800: '#0f1630',
+              700: '#151e42'
+            },
+            neon: {
+              1: '#00E7F0',
+              2: '#7CFFCB',
+              3: '#9D4EDD'
+            }
+          },
+          boxShadow: {
+            neon: '0 0 20px rgba(0,231,240,0.35), 0 0 40px rgba(124,255,203,0.25)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Chart.js for analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* Animated gradient grid backdrop */
+    .futuristic-bg {
+      background:
+        radial-gradient(1200px 500px at 70% -20%, rgba(0,231,240,0.15), transparent 50%),
+        radial-gradient(800px 400px at -10% 20%, rgba(157,78,221,0.12), transparent 60%),
+        linear-gradient(180deg, rgba(10,14,30,0.85), rgba(10,14,30,0.95));
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .futuristic-bg::before {
+      content: "";
+      position: absolute;
+      inset: -200px -200px;
+      background-image: linear-gradient(transparent 24px, rgba(124,255,203,0.08) 25px), linear-gradient(90deg, transparent 24px, rgba(0,231,240,0.08) 25px);
+      background-size: 25px 25px, 25px 25px;
+      filter: blur(0.3px);
+      opacity: 0.35;
+      animation: drift 30s linear infinite;
+      z-index: -1;
+    }
+    @keyframes drift {
+      0% { transform: translateY(0) translateX(0);}
+      50% { transform: translateY(25px) translateX(25px);}
+      100% { transform: translateY(0) translateX(0);}
+    }
+    /* Neon mode glow */
+    .neon .neon-glow { box-shadow: 0 0 0 rgba(0,0,0,0), 0 0 32px rgba(0,231,240,0.35), inset 0 0 40px rgba(124,255,203,0.1); }
+    .neon .text-neon { text-shadow: 0 0 10px rgba(0,231,240,0.5); }
+    /* Nice focus rings */
+    :focus-visible { outline: 2px solid rgba(0,231,240,0.7); outline-offset: 2px; border-radius: 8px; }
+  </style>
+</head>
+
+<body class="futuristic-bg font-sans text-slate-100 selection:bg-neon-1/30 selection:text-white" data-theme="dark">
+  <!-- Floating particles canvas -->
+  <canvas id="particles" class="fixed inset-0 w-full h-full pointer-events-none opacity-70"></canvas>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 backdrop-blur bg-base-900/60 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-neon-1 to-neon-3 grid place-items-center font-extrabold text-base-900 group-hover:scale-105 transition">
+          PA
+        </div>
+        <div>
+          <div class="font-bold tracking-wide">Programmer & Analyst</div>
+          <div class="text-xs text-slate-400 -mt-0.5">Futuristic Portfolio</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a class="hover:text-neon-1 transition" href="#about">About</a>
+        <a class="hover:text-neon-1 transition" href="#skills">Skills</a>
+        <a class="hover:text-neon-1 transition" href="#projects">Projects</a>
+        <a class="hover:text-neon-1 transition" href="#analytics">Analytics</a>
+        <a class="hover:text-neon-1 transition" href="#explorer">Data Explorer</a>
+        <a class="hover:text-neon-1 transition" href="#playground">Playground</a>
+        <a class="hover:text-neon-1 transition" href="#contact">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="cmdBtn" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-sm">
+          ⌘K Command
+        </button>
+        <button id="themeBtn" class="px-3 py-2 rounded-lg bg-gradient-to-r from-neon-1/20 to-neon-3/20 hover:from-neon-1/30 hover:to-neon-3/30 border border-white/10 text-sm">
+          Toggle Theme
+        </button>
+        <button id="neonBtn" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-sm">
+          Neon Glow
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="relative">
+    <div class="max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-12 md:pb-20">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 text-xs mb-4">
+            <span class="w-2 h-2 rounded-full bg-neon-2 animate-pulse"></span> Open to exciting opportunities
+          </div>
+          <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">
+            Building reliable software.
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-neon-1 via-neon-2 to-neon-3 text-neon font-extrabold">Decoding data stories.</span>
+          </h1>
+          <p class="mt-5 text-slate-300 max-w-xl">
+            I’m a hybrid programmer–analyst crafting robust systems and actionable insights. I love clean architecture,
+            thoughtful UX, and data-driven decisions.
+          </p>
+          <p class="mt-3 font-mono text-neon-1" id="typing"></p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <button id="downloadResume" class="px-5 py-3 rounded-lg bg-gradient-to-r from-neon-1 to-neon-3 text-base-900 font-semibold hover:brightness-110 transition neon-glow">
+              Download Resume
+            </button>
+            <a href="mailto:hello@example.com?subject=Hello%20Programmer%20%26%20Analyst" class="px-5 py-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 font-semibold">
+              Email Me
+            </a>
+            <button data-scroll="#projects" class="px-5 py-3 rounded-lg bg-white/0 hover:bg-white/10 border border-white/10 font-semibold">
+              View Projects
+            </button>
+          </div>
+
+          <div class="mt-6 text-xs text-slate-400">
+            Shortcuts: T = Theme, G P = Projects, G A = Analytics, / = Search
+          </div>
+        </div>
+
+        <!-- Hero visual -->
+        <div class="relative">
+          <div class="relative p-6 rounded-2xl bg-white/5 border border-white/10 neon-glow">
+            <div class="flex items-center justify-between">
+              <div class="text-sm text-slate-300">System Health</div>
+              <div class="text-xs px-2 py-1 rounded bg-neon-1/15 border border-neon-1/30 text-neon-1">LIVE</div>
+            </div>
+            <div class="mt-6 grid grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <div class="text-xs text-slate-400">Latency</div>
+                <div class="text-2xl font-bold">42 ms</div>
+                <div class="text-green-400 text-xs">-4%</div>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <div class="text-xs text-slate-400">Uptime</div>
+                <div class="text-2xl font-bold">99.98%</div>
+                <div class="text-green-400 text-xs">+0.01%</div>
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <div class="text-xs text-slate-400">Throughput</div>
+                <div class="text-2xl font-bold">8.2k/s</div>
+                <div class="text-green-400 text-xs">+6%</div>
+              </div>
+            </div>
+            <div class="mt-6 h-28 rounded-xl bg-gradient-to-r from-neon-1/10 via-neon-3/10 to-neon-2/10 border border-white/10 relative overflow-hidden">
+              <svg class="absolute inset-0 w-full h-full" viewBox="0 0 600 120" preserveAspectRatio="none">
+                <path id="wave1" d="M0,80 C120,20 240,120 360,60 C480,0 600,80 600,80" fill="none" stroke="rgba(0,231,240,0.7)" stroke-width="3"/>
+                <path id="wave2" d="M0,90 C120,40 240,110 360,50 C480,-10 600,70 600,90" fill="none" stroke="rgba(124,255,203,0.6)" stroke-width="2"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="relative">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="md:col-span-2">
+          <h2 class="text-3xl font-bold mb-2">About</h2>
+          <p class="text-slate-300">
+            I bridge software engineering and analytics: architecting scalable services, designing intuitive interfaces,
+            and transforming raw data into clear narratives. I ship with tests, measure what matters, and iterate fast.
+          </p>
+          <div class="mt-6 grid sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <div class="text-sm text-slate-400">Specialties</div>
+              <div class="font-semibold mt-1">Web, APIs, Data</div>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <div class="text-sm text-slate-400">Toolbox</div>
+              <div class="font-semibold mt-1">TypeScript, SQL, Python</div>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <div class="text-sm text-slate-400">Focus</div>
+              <div class="font-semibold mt-1">DX, DX, ROI</div>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <div class="text-sm text-slate-400">Location</div>
+            <div class="font-semibold mt-1">Remote • Global</div>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <div class="text-sm text-slate-400">Availability</div>
+            <div class="font-semibold mt-1">Contract & Full-time</div>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <div class="text-sm text-slate-400">Languages</div>
+            <div class="font-semibold mt-1">EN (fluent)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="relative">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="flex items-end justify-between gap-4 mb-8">
+        <h2 class="text-3xl font-bold">Skills</h2>
+        <div class="text-xs text-slate-400">Animated meters update live</div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Skill Card -->
+        <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+          <div class="flex items-center gap-3">
+            <span class="text-xl">💻</span>
+            <div class="font-semibold">Full‑Stack</div>
+          </div>
+          <div class="mt-5 grid place-items-center">
+            <svg viewBox="0 0 120 60" class="w-40">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#00E7F0"/>
+                  <stop offset="100%" stop-color="#9D4EDD"/>
+                </linearGradient>
+              </defs>
+              <path d="M10,50 A50,50 0 1,1 110,50" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="10" stroke-linecap="round"/>
+              <path id="meter1" d="M10,50 A50,50 0 1,1 110,50" fill="none" stroke="url(#g1)" stroke-width="10" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157"/>
+              <text x="60" y="46" text-anchor="middle" class="fill-white font-bold">TS/React/Node</text>
+            </svg>
+          </div>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+          <div class="flex items-center gap-3">
+            <span class="text-xl">📊</span>
+            <div class="font-semibold">Analytics</div>
+          </div>
+          <div class="mt-5 grid place-items-center">
+            <svg viewBox="0 0 120 60" class="w-40">
+              <defs><linearGradient id="g2" x1="0" x2="1"><stop offset="0%" stop-color="#7CFFCB"/><stop offset="100%" stop-color="#00E7F0"/></linearGradient></defs>
+              <path d="M10,50 A50,50 0 1,1 110,50" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="10" stroke-linecap="round"/>
+              <path id="meter2" d="M10,50 A50,50 0 1,1 110,50" fill="none" stroke="url(#g2)" stroke-width="10" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157"/>
+              <text x="60" y="46" text-anchor="middle" class="fill-white font-bold">SQL/Python</text>
+            </svg>
+          </div>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+          <div class="flex items-center gap-3">
+            <span class="text-xl">🔐</span>
+            <div class="font-semibold">Quality & Sec</div>
+          </div>
+          <div class="mt-5 grid place-items-center">
+            <svg viewBox="0 0 120 60" class="w-40">
+              <defs><linearGradient id="g3" x1="0" x2="1"><stop offset="0%" stop-color="#9D4EDD"/><stop offset="100%" stop-color="#7CFFCB"/></linearGradient></defs>
+              <path d="M10,50 A50,50 0 1,1 110,50" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="10" stroke-linecap="round"/>
+              <path id="meter3" d="M10,50 A50,50 0 1,1 110,50" fill="none" stroke="url(#g3)" stroke-width="10" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157"/>
+              <text x="60" y="46" text-anchor="middle" class="fill-white font-bold">Tests/CI/CD</text>
+            </svg>
+          </div>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+          <div class="flex items-center gap-3">
+            <span class="text-xl">🧠</span>
+            <div class="font-semibold">ML Basics</div>
+          </div>
+          <div class="mt-5 grid place-items-center">
+            <svg viewBox="0 0 120 60" class="w-40">
+              <defs><linearGradient id="g4" x1="0" x2="1"><stop offset="0%" stop-color="#00E7F0"/><stop offset="100%" stop-color="#7CFFCB"/></linearGradient></defs>
+              <path d="M10,50 A50,50 0 1,1 110,50" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="10" stroke-linecap="round"/>
+              <path id="meter4" d="M10,50 A50,50 0 1,1 110,50" fill="none" stroke="url(#g4)" stroke-width="10" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157"/>
+              <text x="60" y="46" text-anchor="middle" class="fill-white font-bold">Pandas/Sklearn</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="relative">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div>
+          <h2 class="text-3xl font-bold">Projects</h2>
+          <p class="text-slate-300">Filter by tag or search title.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="relative">
+            <input id="projectSearch" placeholder="Search..." class="w-56 px-3 py-2 rounded-lg bg-white/5 border border-white/10 placeholder:text-slate-500" />
+            <span class="absolute right-2 top-2.5 text-xs text-slate-500">/</span>
+          </div>
+          <div class="flex flex-wrap gap-2" id="projectFilters">
+            <button data-tag="all" class="px-3 py-2 rounded-lg bg-white/10 border border-white/10 text-sm font-semibold">All</button>
+            <button data-tag="web" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-sm">Web</button>
+            <button data-tag="api" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-sm">API</button>
+            <button data-tag="data" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-sm">Data</button>
+            <button data-tag="ml" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-sm">ML</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="projectGrid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Cards will be injected -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Analytics Dashboard -->
+  <section id="analytics" class="relative">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <h2 class="text-3xl font-bold">Analytics</h2>
+          <p class="text-slate-300">Interactive charts powered by sample data.</p>
+        </div>
+        <div class="flex gap-2">
+          <button id="swapDataset" class="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10">Toggle Dataset</button>
+          <button id="downloadChartPNG" class="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10">Download Charts</button>
+        </div>
+      </div>
+
+      <div class="mt-8 grid lg:grid-cols-3 gap-6">
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+          <div class="text-sm text-slate-400 mb-2">Revenue (Monthly)</div>
+          <canvas id="lineChart" height="140"></canvas>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+          <div class="text-sm text-slate-400 mb-2">Category Share</div>
+          <canvas id="doughnutChart" height="140"></canvas>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+          <div class="text-sm text-slate-400 mb-2">Units vs Returns</div>
+          <canvas id="barChart" height="140"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data Explorer -->
+  <section id="explorer" class="relative">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="flex items-end justify-between gap-4 mb-4">
+        <div>
+          <h2 class="text-3xl font-bold">Data Explorer</h2>
+          <p class="text-slate-300">Filter, group, and summarize a small dataset.</p>
+        </div>
+        <div class="flex gap-2">
+          <button id="downloadCSV" class="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10">Export CSV</button>
+          <button id="randomizeData" class="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10">Shuffle Data</button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+          <div class="text-sm text-slate-400 mb-1">Quick Filter</div>
+          <input id="filterText" placeholder="Type to filter..." class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 placeholder:text-slate-500" />
+          <div class="grid grid-cols-2 gap-3 mt-4">
+            <div>
+              <div class="text-sm text-slate-400 mb-1">Group By</div>
+              <select id="groupBy" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10">
+                <option value="">— none —</option>
+                <option value="region">region</option>
+                <option value="product">product</option>
+                <option value="channel">channel</option>
+              </select>
+            </div>
+            <div>
+              <div class="text-sm text-slate-400 mb-1">Aggregate</div>
+              <select id="aggFn" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10">
+                <option value="count">count</option>
+                <option value="sum">sum(sales)</option>
+                <option value="avg">avg(sales)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-2 rounded-2xl bg-white/5 border border-white/10 p-4 overflow-hidden">
+          <div class="flex items-center justify-between mb-3">
+            <div class="text-sm text-slate-400" id="explorerSummary">Showing 0 rows</div>
+            <div class="text-xs text-slate-500">Tip: Try grouping by product</div>
+          </div>
+          <div class="overflow-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="text-left text-slate-400 border-b border-white/10">
+                  <th class="py-2 pr-4">date</th>
+                  <th class="py-2 pr-4">region</th>
+                  <th class="py-2 pr-4">product</th>
+                  <th class="py-2 pr-4">channel</th>
+                  <th class="py-2 pr-4">units</th>
+                  <th class="py-2 pr-4">sales</th>
+                </tr>
+              </thead>
+              <tbody id="explorerRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Playground -->
+  <section id="playground" class="relative">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="flex items-end justify-between gap-4 mb-4">
+        <div>
+          <h2 class="text-3xl font-bold">Code Playground</h2>
+          <p class="text-slate-300">Run small JavaScript snippets safely and see output.</p>
+        </div>
+        <div class="flex gap-2">
+          <button id="runCode" class="px-4 py-2 rounded-lg bg-gradient-to-r from-neon-1/30 to-neon-3/30 hover:from-neon-1/40 hover:to-neon-3/40 border border-white/10">Run ▶</button>
+          <button id="clearCode" class="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10">Clear</button>
+          <button id="exampleCode" class="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10">Insert Example</button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
+          <textarea id="codeInput" class="w-full h-64 bg-transparent font-mono text-sm outline-none resize-y" spellcheck="false" placeholder="// Write JS here. Use console.log() to print."></textarea>
+        </div>
+        <div class="rounded-2xl bg-black/50 border border-white/10">
+          <div class="px-4 py-2 text-xs text-slate-400 border-b border-white/10">Output</div>
+          <pre id="codeOutput" class="p-4 h-64 overflow-auto font-mono text-sm"></pre>
+        </div>
+      </div>
+      <div class="mt-3 text-xs text-slate-400">Note: This runs locally in your browser.</div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section id="timeline" class="relative">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <h2 class="text-3xl font-bold mb-8">Experience</h2>
+      <div class="relative pl-6">
+        <div class="absolute left-2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-neon-1/60 to-neon-3/60"></div>
+
+        <div class="relative mb-8">
+          <div class="absolute -left-0.5 top-1 w-3 h-3 rounded-full bg-neon-1"></div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <div class="flex items-center justify-between">
+              <div class="font-semibold">Senior Full‑Stack Engineer</div>
+              <div class="text-xs text-slate-400">2022 — Present</div>
+            </div>
+            <div class="text-slate-300 mt-2">Led the build of a multi‑tenant analytics platform, improving feature velocity by 40%.</div>
+          </div>
+        </div>
+
+        <div class="relative mb-8">
+          <div class="absolute -left-0.5 top-1 w-3 h-3 rounded-full bg-neon-2"></div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <div class="flex items-center justify-between">
+              <div class="font-semibold">Data Analyst</div>
+              <div class="text-xs text-slate-400">2020 — 2022</div>
+            </div>
+            <div class="text-slate-300 mt-2">Designed experiments and dashboards that drove +12% conversion.</div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="absolute -left-0.5 top-1 w-3 h-3 rounded-full bg-neon-3"></div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <div class="flex items-center justify-between">
+              <div class="font-semibold">Software Engineer</div>
+              <div class="text-xs text-slate-400">2018 — 2020</div>
+            </div>
+            <div class="text-slate-300 mt-2">Built APIs and internal tools with strong test coverage.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="relative">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="grid md:grid-cols-2 gap-8">
+        <div>
+          <h2 class="text-3xl font-bold">Contact</h2>
+          <p class="text-slate-300">Let’s collaborate on your next build or analysis.</p>
+
+          <div class="mt-6 flex items-center gap-3">
+            <button id="copyEmail" class="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10">Copy Email</button>
+            <a href="mailto:hello@example.com?subject=Project%20Inquiry" class="px-4 py-2 rounded-lg bg-gradient-to-r from-neon-1/30 to-neon-3/30 border border-white/10">Send Email</a>
+            <a href="#home" class="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10">Back to Top</a>
+          </div>
+
+          <div class="mt-4 text-xs text-slate-500">
+            This contact area uses email links (simple and private).
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+          <div class="text-sm text-slate-400 mb-2">Social</div>
+          <div class="flex flex-wrap gap-3">
+            <a class="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10" href="#" target="_blank" rel="noopener">GitHub</a>
+            <a class="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10" href="#" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10" href="#" target="_blank" rel="noopener">Twitter</a>
+            <a class="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10" href="#" target="_blank" rel="noopener">Portfolio</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-8 text-sm text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>© <span id="year"></span> Programmer & Analyst</div>
+      <div class="flex items-center gap-3">
+        <button id="openPalette" class="px-3 py-1.5 rounded bg-white/5 hover:bg-white/10 border border-white/10">Open Command Palette</button>
+        <button id="accentSwitch" class="px-3 py-1.5 rounded bg-white/5 hover:bg-white/10 border border-white/10">Switch Accent</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Command Palette -->
+  <div id="palette" class="fixed inset-0 hidden">
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="relative max-w-xl mx-auto mt-28 rounded-2xl overflow-hidden border border-white/10 neon-glow">
+      <div class="bg-base-800 p-3">
+        <input id="paletteInput" placeholder="Type a command…" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 placeholder:text-slate-500" />
+      </div>
+      <ul id="paletteList" class="bg-base-900 divide-y divide-white/10 max-h-80 overflow-auto"></ul>
+      <div class="bg-base-800 px-3 py-2 text-xs text-slate-500">Esc to close • Enter to run</div>
+    </div>
+  </div>
+
+  <script>
+    // Utilities
+    const $ = (sel, el=document) => el.querySelector(sel);
+    const $$ = (sel, el=document) => Array.from(el.querySelectorAll(sel));
+
+    // Year
+    $('#year').textContent = new Date().getFullYear();
+
+    // Smooth scroll on data-scroll buttons
+    $$('button[data-scroll]').forEach(b=>{
+      b.addEventListener('click', ()=> document.querySelector(b.getAttribute('data-scroll'))?.scrollIntoView({behavior:'smooth'}));
+    });
+
+    // THEME TOGGLE: dark/light + neon
+    const html = document.documentElement;
+    const body = document.body;
+    const themeBtn = $('#themeBtn');
+    const neonBtn = $('#neonBtn');
+    const accentBtn = $('#accentSwitch');
+
+    function setTheme(mode) {
+      if (mode === 'dark') html.classList.add('dark'); else html.classList.remove('dark');
+      localStorage.setItem('themeMode', mode);
+    }
+    function toggleTheme() {
+      const mode = html.classList.contains('dark') ? 'light' : 'dark';
+      setTheme(mode);
+    }
+    function toggleNeon() {
+      body.classList.toggle('neon');
+      localStorage.setItem('neon', body.classList.contains('neon') ? '1' : '0');
+    }
+    function cycleAccent() {
+      const current = localStorage.getItem('accent') || 'a';
+      const next = current === 'a' ? 'b' : current === 'b' ? 'c' : 'a';
+      localStorage.setItem('accent', next);
+      applyAccent();
+    }
+    function applyAccent() {
+      const a = localStorage.getItem('accent') || 'a';
+      // We simulate accent by toggling a CSS variable on body and swapping a class
+      body.dataset.accent = a;
+      // Subtle effect: change particles color via variable
+      document.documentElement.style.setProperty('--accent', a==='a' ? '#00E7F0' : a==='b' ? '#7CFFCB' : '#9D4EDD');
+    }
+    // Persisted theme
+    setTheme(localStorage.getItem('themeMode') || 'dark');
+    if (localStorage.getItem('neon') === '1') body.classList.add('neon');
+    applyAccent();
+
+    themeBtn.addEventListener('click', toggleTheme);
+    neonBtn.addEventListener('click', toggleNeon);
+    accentBtn.addEventListener('click', cycleAccent);
+
+    // Typing effect
+    const typingEl = $('#typing');
+    const phrases = [
+      'Type-safe code. Test-first mindset.',
+      'ETL, SQL, and clean data models.',
+      'Dashboards that drive decisions.',
+      'APIs that scale gracefully.'
+    ];
+    let tpIdx = 0, charIdx = 0, deleting = false;
+    function typeLoop() {
+      const current = phrases[tpIdx];
+      typingEl.textContent = current.slice(0, charIdx);
+      if (!deleting) {
+        if (charIdx < current.length) charIdx++;
+        else { deleting = true; setTimeout(typeLoop, 1000); return; }
+      } else {
+        if (charIdx > 0) charIdx--;
+        else { deleting = false; tpIdx = (tpIdx+1) % phrases.length; }
+      }
+      setTimeout(typeLoop, deleting ? 30 : 55);
+    }
+    typeLoop();
+
+    // Hero waves simple animation
+    const wave1 = $('#wave1'), wave2 = $('#wave2');
+    let t = 0;
+    function animateWaves() {
+      t += 0.02;
+      const amp1 = 20, amp2 = 15;
+      function path(amp, phase) {
+        const y1 = 80 + Math.sin(t+phase)*amp;
+        const y2 = 120 - Math.cos(t*0.9+phase)*amp;
+        const y3 = 60 + Math.sin(t*1.1+phase)*amp;
+        return `M0,${y1} C120,${y1-60} 240,${y2} 360,${y3} C480,${y3-60} 600,${y1} 600,${y1}`;
+      }
+      wave1.setAttribute('d', path(amp1, 0));
+      wave2.setAttribute('d', path(amp2, 1.7));
+      requestAnimationFrame(animateWaves);
+    }
+    animateWaves();
+
+    // Particles background
+    const canvas = $('#particles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas() {
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+      particles = Array.from({length: Math.min(90, Math.floor(innerWidth/20))}, () => ({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        vx: (Math.random()-0.5)*0.6,
+        vy: (Math.random()-0.5)*0.6,
+        r: Math.random()*1.6+0.4
+      }));
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    function drawParticles() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent') || '#00E7F0';
+      particles.forEach(p=>{
+        p.x += p.vx; p.y += p.vy;
+        if (p.x<0||p.x>canvas.width) p.vx*=-1;
+        if (p.y<0||p.y>canvas.height) p.vy*=-1;
+      });
+      // lines
+      for (let i=0;i<particles.length;i++){
+        for (let j=i+1;j<particles.length;j++){
+          const a=particles[i], b=particles[j];
+          const dx=a.x-b.x, dy=a.y-b.y, d=Math.hypot(dx,dy);
+          if (d<110){
+            ctx.strokeStyle = `rgba(0,231,240,${(110-d)/450})`;
+            ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+          }
+        }
+      }
+      // dots
+      particles.forEach(p=>{
+        ctx.fillStyle = accent.trim() || '#00E7F0';
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+      });
+      requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
+
+    // Skill meters animate in
+    const meters = [
+      {el: '#meter1', pct: 0.92},
+      {el: '#meter2', pct: 0.88},
+      {el: '#meter3', pct: 0.85},
+      {el: '#meter4', pct: 0.78},
+    ];
+    const arcLen = 157;
+    const obs = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          meters.forEach((m,i)=>{
+            const path = $(m.el);
+            let p = 0; const target = (1-m.pct)*arcLen;
+            const step = ()=>{
+              p += 5;
+              const curr = Math.min(arcLen, arcLen - (m.pct*arcLen*(p/100)));
+              path.style.strokeDashoffset = curr;
+              if (p<100) requestAnimationFrame(step);
+            };
+            setTimeout(step, i*120);
+          });
+          obs.disconnect();
+        }
+      });
+    }, {threshold: 0.4});
+    obs.observe($('#skills'));
+
+    // Projects
+    const projects = [
+      { id:1, title:'Realtime Ops Dashboard', desc:'Streaming metrics with alerting.', tags:['web','data'] },
+      { id:2, title:'Pricing API', desc:'Versioned, cache‑friendly endpoints.', tags:['api'] },
+      { id:3, title:'A/B Test Analyzer', desc:'Stats, power, and effects.', tags:['data'] },
+      { id:4, title:'ML Feature Store', desc:'Simple feature registry.', tags:['ml','api'] },
+      { id:5, title:'Design System', desc:'Accessible components.', tags:['web'] },
+      { id:6, title:'ETL Mini-Pipeline', desc:'CSV → clean → warehouse.', tags:['data','api'] },
+    ];
+    const grid = $('#projectGrid');
+    function renderProjects(filter='all', search='') {
+      const s = search.trim().toLowerCase();
+      const list = projects.filter(p=>{
+        const matchTag = filter==='all' || p.tags.includes(filter);
+        const matchSearch = !s || p.title.toLowerCase().includes(s);
+        return matchTag && matchSearch;
+      });
+      grid.innerHTML = '';
+      list.forEach(p=>{
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl bg-white/5 border border-white/10 p-5 hover:bg-white/10 transition';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="font-semibold">${p.title}</div>
+              <div class="text-sm text-slate-400">${p.desc}</div>
+            </div>
+            <button class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs" data-expand>Details</button>
+          </div>
+          <div class="mt-4 flex gap-2 flex-wrap">
+            ${p.tags.map(t=>`<span class="text-xs px-2 py-1 rounded bg-white/5 border border-white/10">${t}</span>`).join('')}
+          </div>
+          <div class="mt-4 hidden text-sm text-slate-300" data-panel>
+            • Highlights: performant, typed, tested<br/>
+            • Role: design, build, ship<br/>
+            • Stack: TS, SQL, Python as needed
+          </div>
+        `;
+        const btn = $('[data-expand]', card);
+        const panel = $('[data-panel]', card);
+        btn.addEventListener('click', ()=> {
+          panel.classList.toggle('hidden');
+          btn.textContent = panel.classList.contains('hidden') ? 'Details' : 'Hide';
+        });
+        grid.appendChild(card);
+      });
+    }
+    // Filter buttons
+    let currentFilter = 'all';
+    $('#projectFilters').addEventListener('click', (e)=>{
+      const tag = e.target.closest('button')?.dataset.tag;
+      if (!tag) return;
+      currentFilter = tag;
+      $$('#projectFilters button').forEach(b=>{
+        b.classList.toggle('bg-white/10', b.dataset.tag===tag || (tag==='all' && b.dataset.tag==='all'));
+        b.classList.toggle('bg-white/5', b.dataset.tag!==tag);
+      });
+      renderProjects(currentFilter, $('#projectSearch').value);
+    });
+    // Search
+    $('#projectSearch').addEventListener('input', (e)=> renderProjects(currentFilter, e.target.value));
+    // Focus search with /
+    window.addEventListener('keydown', (e)=> {
+      if (e.key === '/' && document.activeElement.tagName!=='INPUT' && document.activeElement.tagName!=='TEXTAREA'){
+        e.preventDefault(); $('#projectSearch').focus();
+      }
+    });
+    renderProjects();
+
+    // Analytics charts
+    const ctxLine = $('#lineChart'), ctxDoughnut = $('#doughnutChart'), ctxBar = $('#barChart');
+    let dataA = {
+      months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+      revenue:[12,14,13,16,18,21,24,26,25,28,30,34],
+      units:[120,140,130,170,180,200,210,230,220,240,250,270],
+      returns:[4,5,4,6,6,7,8,7,6,7,8,8],
+      categories:{labels:['Core','Add‑ons','Services'], values:[55,28,17]}
+    };
+    let dataB = {
+      months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+      revenue:[10,12,12,14,15,18,20,23,24,26,29,33],
+      units:[100,120,115,140,150,170,190,205,210,230,245,265],
+      returns:[5,6,5,5,6,6,7,7,6,6,7,7],
+      categories:{labels:['Core','Add‑ons','Services'], values:[48,34,18]}
+    };
+    let usingA = true;
+
+    const lineChart = new Chart(ctxLine, {
+      type:'line',
+      data:{ labels:dataA.months, datasets:[{label:'Revenue ($k)', data:dataA.revenue, borderColor:'#00E7F0', backgroundColor:'rgba(0,231,240,0.15)', tension:0.35, fill:true}] },
+      options:{ plugins:{ legend:{labels:{color:'#cbd5e1'}}}, scales:{ x:{ticks:{color:'#94a3b8'}}, y:{ticks:{color:'#94a3b8'}}} }
+    });
+    const doughnutChart = new Chart(ctxDoughnut, {
+      type:'doughnut',
+      data:{ labels:dataA.categories.labels, datasets:[{ data:dataA.categories.values, backgroundColor:['#00E7F0','#7CFFCB','#9D4EDD']}] },
+      options:{ plugins:{ legend:{labels:{color:'#cbd5e1'}}}, cutout:'60%' }
+    });
+    const barChart = new Chart(ctxBar, {
+      type:'bar',
+      data:{ labels:dataA.months, datasets:[
+        {label:'Units', data:dataA.units, backgroundColor:'rgba(124,255,203,0.5)'},
+        {label:'Returns', data:dataA.returns, backgroundColor:'rgba(157,78,221,0.5)'}
+      ]},
+      options:{ plugins:{ legend:{labels:{color:'#cbd5e1'}}}, scales:{ x:{ticks:{color:'#94a3b8'}}, y:{ticks:{color:'#94a3b8'}}} }
+    });
+    $('#swapDataset').addEventListener('click', ()=>{
+      usingA = !usingA;
+      const d = usingA ? dataA : dataB;
+      [lineChart, barChart].forEach(c=> c.data.labels = d.months);
+      lineChart.data.datasets[0].data = d.revenue;
+      doughnutChart.data.labels = d.categories.labels;
+      doughnutChart.data.datasets[0].data = d.categories.values;
+      barChart.data.datasets[0].data = d.units;
+      barChart.data.datasets[1].data = d.returns;
+      [lineChart, doughnutChart, barChart].forEach(c=> c.update());
+    });
+    $('#downloadChartPNG').addEventListener('click', ()=>{
+      // Combine canvases into one tall image for convenience
+      const cvs = document.createElement('canvas');
+      const w = 800, h = 480;
+      cvs.width = w; cvs.height = h;
+      const c = cvs.getContext('2d');
+      const imgs = [ctxLine, ctxDoughnut, ctxBar].map(cv => {
+        const i = new Image();
+        i.src = cv.toDataURL('image/png');
+        return i;
+      });
+      let loaded = 0;
+      imgs.forEach(img=>{
+        img.onload = ()=>{
+          loaded++;
+          if (loaded===imgs.length){
+            c.fillStyle = '#0b1020'; c.fillRect(0,0,w,h);
+            c.drawImage(imgs[0], 0, 0, w, 160);
+            c.drawImage(imgs[1], 0, 160, w, 160);
+            c.drawImage(imgs[2], 0, 320, w, 160);
+            const a = document.createElement('a');
+            a.download = 'charts.png';
+            a.href = cvs.toDataURL('image/png');
+            a.click();
+          }
+        };
+      });
+    });
+
+    // Data Explorer
+    let rows = [
+      {date:'2025-01-05', region:'NA', product:'Alpha',  channel:'Web', units:42, sales:  840},
+      {date:'2025-01-07', region:'EU', product:'Beta',   channel:'Web', units:30, sales:  570},
+      {date:'2025-01-10', region:'NA', product:'Alpha',  channel:'Reseller', units:55, sales: 1100},
+      {date:'2025-01-11', region:'APAC', product:'Gamma',channel:'Web', units:22, sales:  418},
+      {date:'2025-01-12', region:'EU', product:'Gamma',  channel:'Direct', units:35, sales:  665},
+      {date:'2025-01-13', region:'APAC', product:'Beta', channel:'Reseller', units:28, sales:  504},
+      {date:'2025-01-14', region:'NA', product:'Gamma',  channel:'Direct', units:18, sales:  342},
+      {date:'2025-01-15', region:'EU', product:'Alpha',  channel:'Web', units:40, sales:  800},
+    ];
+    const explorerRows = $('#explorerRows');
+    const explorerSummary = $('#explorerSummary');
+    const filterText = $('#filterText');
+    const groupBy = $('#groupBy');
+    const aggFn = $('#aggFn');
+
+    function applyExplorer() {
+      const f = filterText.value.trim().toLowerCase();
+      let filtered = rows.filter(r => !f || Object.values(r).some(v => String(v).toLowerCase().includes(f)));
+      const group = groupBy.value;
+      const agg = aggFn.value;
+
+      explorerRows.innerHTML = '';
+      if (group) {
+        // group + aggregate
+        const map = new Map();
+        filtered.forEach(r=>{
+          const key = r[group];
+          if (!map.has(key)) map.set(key, []);
+          map.get(key).push(r);
+        });
+        const result = [];
+        for (const [key, arr] of map.entries()){
+          const count = arr.length;
+          const sum = arr.reduce((s,x)=> s + Number(x.sales), 0);
+          const avg = sum / count;
+          let val = count;
+          if (agg==='sum') val = sum;
+          if (agg==='avg') val = Math.round(avg*100)/100;
+          result.push({date:'—', region:'—', product:'—', channel:key, units: count, sales: val});
+        }
+        result.sort((a,b)=> String(a.channel).localeCompare(String(b.channel)));
+        result.forEach(r=> {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="py-2 pr-4">${r.date}</td>
+            <td class="py-2 pr-4">${r.region}</td>
+            <td class="py-2 pr-4">${r.product}</td>
+            <td class="py-2 pr-4">${group}: <span class="text-neon-1">${r.channel}</span></td>
+            <td class="py-2 pr-4">${r.units}</td>
+            <td class="py-2 pr-4">$${r.sales}</td>
+          `;
+          explorerRows.appendChild(tr);
+        });
+        explorerSummary.textContent = `Grouped by ${group} • ${result.length} groups • agg=${agg}`;
+      } else {
+        // plain rows
+        filtered.forEach(r=>{
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="py-2 pr-4">${r.date}</td>
+            <td class="py-2 pr-4">${r.region}</td>
+            <td class="py-2 pr-4">${r.product}</td>
+            <td class="py-2 pr-4">${r.channel}</td>
+            <td class="py-2 pr-4">${r.units}</td>
+            <td class="py-2 pr-4">$${r.sales}</td>
+          `;
+          explorerRows.appendChild(tr);
+        });
+        explorerSummary.textContent = `Showing ${filtered.length} rows • Total $${filtered.reduce((s,x)=>s+Number(x.sales),0)}`;
+      }
+    }
+    filterText.addEventListener('input', applyExplorer);
+    groupBy.addEventListener('change', applyExplorer);
+    aggFn.addEventListener('change', applyExplorer);
+    $('#randomizeData').addEventListener('click', ()=>{
+      rows.forEach(r=>{
+        const delta = (Math.random()*0.2 + 0.9);
+        r.units = Math.max(1, Math.round(r.units*delta));
+        r.sales = Math.max(1, Math.round(r.sales*delta));
+      });
+      applyExplorer();
+    });
+    $('#downloadCSV').addEventListener('click', ()=>{
+      // Export current view (respecting grouping choice)
+      const group = groupBy.value;
+      const f = filterText.value.trim().toLowerCase();
+      let filtered = rows.filter(r => !f || Object.values(r).some(v => String(v).toLowerCase().includes(f)));
+      let out = 'date,region,product,channel,units,sales\n';
+      if (group) {
+        const map = new Map();
+        filtered.forEach(r=>{
+          const key = r[group];
+          if (!map.has(key)) map.set(key, []);
+          map.get(key).push(r);
+        });
+        for (const [key, arr] of map.entries()){
+          const count = arr.length;
+          const sum = arr.reduce((s,x)=> s + Number(x.sales), 0);
+          const avg = sum / count;
+          let val = count;
+          if (aggFn.value==='sum') val = sum;
+          if (aggFn.value==='avg') val = Math.round(avg*100)/100;
+          out += `-, -, -, ${key}, ${count}, ${val}\n`;
+        }
+      } else {
+        filtered.forEach(r=> out += `${r.date},${r.region},${r.product},${r.channel},${r.units},${r.sales}\n`);
+      }
+      const blob = new Blob([out], {type:'text/csv'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'explorer.csv';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+    applyExplorer();
+
+    // Code Playground (safe-ish)
+    const codeInput = $('#codeInput');
+    const codeOutput = $('#codeOutput');
+    function logToOutput(...args){
+      codeOutput.textContent += args.map(a=> typeof a==='object' ? JSON.stringify(a,null,2) : String(a)).join(' ') + '\n';
+    }
+    $('#runCode').addEventListener('click', ()=>{
+      codeOutput.textContent = '';
+      const code = codeInput.value;
+      const originalLog = console.log;
+      console.log = (...a)=>{ originalLog(...a); logToOutput(...a); };
+      try {
+        const fn = new Function(code);
+        fn();
+        logToOutput('✓ Done.');
+      } catch (e) {
+        logToOutput('✖ Error:', e.message);
+      } finally {
+        console.log = originalLog;
+      }
+    });
+    $('#clearCode').addEventListener('click', ()=> { codeInput.value=''; codeOutput.textContent=''; });
+    $('#exampleCode').addEventListener('click', ()=>{
+      codeInput.value = `// Example: summarize orders\nconst orders = [\n  {id:1, total: 120, region:'NA'},\n  {id:2, total: 80, region:'EU'},\n  {id:3, total: 150, region:'NA'}\n];\nconst byRegion = orders.reduce((m,o)=> (m[o.region]=(m[o.region]||0)+o.total, m), {});\nconsole.log('Totals by region:', byRegion);\n\n// Small helper\nfunction mean(a){ return a.reduce((s,x)=>s+x,0)/a.length }\nconsole.log('Average order:', mean(orders.map(o=>o.total)) );`;
+      codeOutput.textContent = '';
+    });
+
+    // Resume download (generated on the fly)
+    $('#downloadResume').addEventListener('click', ()=>{
+      const resume = [
+        '# Programmer & Analyst — Resume',
+        'Name: Your Name',
+        'Email: hello@example.com',
+        '',
+        'Summary:',
+        'Hybrid engineer with a passion for reliable software and actionable analytics.',
+        '',
+        'Skills:',
+        '- TypeScript, React, Node',
+        '- Python, SQL, Data Modeling',
+        '- Testing, CI/CD, Cloud basics',
+        '',
+        'Experience:',
+        '- Senior Full-Stack Engineer (2022—Present)',
+        '- Data Analyst (2020—2022)',
+        '- Software Engineer (2018—2020)',
+      ].join('\n');
+      const blob = new Blob([resume], {type:'text/plain'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Resume.txt';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    // Copy email
+    $('#copyEmail').addEventListener('click', async ()=>{
+      try {
+        await navigator.clipboard.writeText('hello@example.com');
+        const btn = $('#copyEmail');
+        const old = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(()=> btn.textContent = old, 1200);
+      } catch {
+        alert('Could not copy. Email: hello@example.com');
+      }
+    });
+
+    // Command Palette
+    const palette = $('#palette');
+    const paletteInput = $('#paletteInput');
+    const paletteList = $('#paletteList');
+    const cmdBtn = $('#cmdBtn');
+    const openPalette = $('#openPalette');
+
+    const commands = [
+      {label:'Go: About', action: ()=> $('#about').scrollIntoView({behavior:'smooth'})},
+      {label:'Go: Skills', action: ()=> $('#skills').scrollIntoView({behavior:'smooth'})},
+      {label:'Go: Projects', action: ()=> $('#projects').scrollIntoView({behavior:'smooth'})},
+      {label:'Go: Analytics', action: ()=> $('#analytics').scrollIntoView({behavior:'smooth'})},
+      {label:'Go: Data Explorer', action: ()=> $('#explorer').scrollIntoView({behavior:'smooth'})},
+      {label:'Go: Playground', action: ()=> $('#playground').scrollIntoView({behavior:'smooth'})},
+      {label:'Toggle: Theme', action: toggleTheme},
+      {label:'Toggle: Neon Glow', action: toggleNeon},
+      {label:'Accent: Switch', action: cycleAccent},
+      {label:'Action: Download Resume', action: ()=> $('#downloadResume').click()},
+    ];
+    function openCmd() {
+      palette.classList.remove('hidden');
+      paletteInput.value = '';
+      filterCmd('');
+      setTimeout(()=> paletteInput.focus(), 0);
+    }
+    function closeCmd() { palette.classList.add('hidden'); }
+    function filterCmd(q) {
+      const s = q.trim().toLowerCase();
+      const list = commands.filter(c=> !s || c.label.toLowerCase().includes(s));
+      paletteList.innerHTML = '';
+      list.forEach((c, i)=>{
+        const li = document.createElement('li');
+        li.className = 'px-4 py-3 hover:bg-white/5 cursor-pointer';
+        li.textContent = c.label;
+        li.addEventListener('click', ()=> { c.action(); closeCmd(); });
+        if (i===0) li.classList.add('bg-white/5');
+        paletteList.appendChild(li);
+      });
+    }
+    paletteInput.addEventListener('input', (e)=> filterCmd(e.target.value));
+    document.addEventListener('keydown', (e)=>{
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase()==='k') { e.preventDefault(); openCmd(); }
+      if (e.key==='Escape' && !palette.classList.contains('hidden')) closeCmd();
+
+      // extra shortcuts
+      if (!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) {
+        if (e.key.toLowerCase()==='t') toggleTheme();
+        if (e.key.toLowerCase()==='g') {
+          // wait next key
+          const handler = (ev)=>{
+            const k = ev.key.toLowerCase();
+            if (k==='p') $('#projects').scrollIntoView({behavior:'smooth'});
+            if (k==='a') $('#analytics').scrollIntoView({behavior:'smooth'});
+            window.removeEventListener('keydown', handler, true);
+          };
+          window.addEventListener('keydown', handler, true);
+        }
+      }
+    });
+    cmdBtn.addEventListener('click', openCmd);
+    openPalette.addEventListener('click', openCmd);
+    palette.addEventListener('click', (e)=> { if (e.target===palette) closeCmd(); });
+
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97fe3f7d726006ff',t:'MTc1ODAwMzUyMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
